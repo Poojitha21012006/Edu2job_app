@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Edu2Job - Dashboard</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f6f7fb; margin:0; padding:40px; }
+    .container { max-width:700px; margin:40px auto; background:white; padding:30px; border-radius:10px; box-shadow:0 6px 20px rgba(0,0,0,0.08); }
+    h2 { text-align:center; margin-bottom:20px; }
+    .input-field { margin-bottom:16px; }
+    label { display:block; font-weight:bold; margin-bottom:6px; }
+    input, select, textarea {
+      width:100%; padding:12px; border:1px solid #ddd; border-radius:6px; box-sizing:border-box;
+    }
+    .btn { display:block; width:100%; padding:12px; background:#0066ff; color:white; border:none; border-radius:6px; cursor:pointer; font-size:16px; }
+    .btn:hover { background:#004bbd; }
+    .small { font-size:14px; color:#555; margin-top:15px; text-align:center; }
+    .flash { text-align:center; margin-bottom:12px; }
+    .flash.success { color:green; }
+    .flash.error { color:#b00020; }
+    .hidden { display:none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🎓 Education & Experience</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for cat, msg in messages %}
+          <div class="flash {{ 'success' if cat == 'success' else 'error' }}">{{ msg }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form action="{{ url_for('save_dashboard') }}" method="POST">
+
+      <!-- Degree -->
+      <div class="input-field">
+        <label>Degree</label>
+        <select name="degree" id="degreeSelect" required>
+          <option value="">-- Select Degree --</option>
+          <option value="B.Tech" {% if user.degree == "B.Tech" %}selected{% endif %}>B.Tech</option>
+          <option value="M.Tech" {% if user.degree == "M.Tech" %}selected{% endif %}>M.Tech</option>
+          <option value="B.E" {% if user.degree == "B.E" %}selected{% endif %}>B.E</option>
+          <option value="Civil" {% if user.degree == "Civil" %}selected{% endif %}>Civil</option>
+          <option value="Other" {% if user.degree not in ["B.Tech","M.Tech","B.E","Civil"] and user.degree %}selected{% endif %}>Other</option>
+        </select>
+        <!-- Text field for Other -->
+        <input type="text" id="degreeOther" name="degree_other"
+               class="{% if user.degree not in ['B.Tech','M.Tech','B.E','Civil','',None] %}{% else %}hidden{% endif %}"
+               placeholder="Enter your degree"
+               value="{% if user.degree not in ['B.Tech','M.Tech','B.E','Civil'] %}{{ user.degree }}{% endif %}">
+      </div>
+
+      <!-- Specialization -->
+      <div class="input-field">
+        <label>Specialization</label>
+        <select name="specialization" id="specSelect" required>
+          <option value="">-- Select Specialization --</option>
+          <option value="CSE" {% if user.specialization == "CSE" %}selected{% endif %}>CSE</option>
+          <option value="CSE (AI & ML)" {% if user.specialization == "CSE (AI & ML)" %}selected{% endif %}>CSE (AI & ML)</option>
+          <option value="CSE (Data Science)" {% if user.specialization == "CSE (Data Science)" %}selected{% endif %}>CSE (Data Science)</option>
+          <option value="IT" {% if user.specialization == "IT" %}selected{% endif %}>IT</option>
+          <option value="Other" {% if user.specialization not in ["CSE","CSE (AI & ML)","CSE (Data Science)","IT"] and user.specialization %}selected{% endif %}>Other</option>
+        </select>
+        <!-- Text field for Other -->
+        <input type="text" id="specOther" name="spec_other"
+               class="{% if user.specialization not in ['CSE','CSE (AI & ML)','CSE (Data Science)','IT','',None] %}{% else %}hidden{% endif %}"
+               placeholder="Enter your specialization"
+               value="{% if user.specialization not in ['CSE','CSE (AI & ML)','CSE (Data Science)','IT'] %}{{ user.specialization }}{% endif %}">
+      </div>
+
+      <!-- Year of Graduation -->
+      <div class="input-field">
+        <label>Year of Graduation</label>
+        <input type="number" name="graduation_year" min="1980" max="2035" value="{{ user.graduation_year or '' }}" required>
+      </div>
+
+      <!-- CGPA -->
+      <div class="input-field">
+        <label>CGPA</label>
+        <input type="number" step="0.01" min="0" max="10" name="cgpa" value="{{ user.cgpa or '' }}" required>
+      </div>
+
+      <!-- Backlogs -->
+      <div class="input-field">
+        <label>Backlogs</label>
+        <input type="number" min="0" name="backlogs" value="{{ user.backlogs or 0 }}">
+      </div>
+
+      <!-- Experience -->
+      <div class="input-field">
+        <label>Experience (years)</label>
+        <input type="number" min="0" name="experience" value="{{ user.experience or 0 }}">
+      </div>
+
+      <!-- Skills -->
+      <div class="input-field">
+        <label>Skills</label>
+        <textarea name="skills" rows="2" placeholder="e.g. Python, SQL, Flask">{{ user.skills or '' }}</textarea>
+      </div>
+
+      <!-- Certifications -->
+      <div class="input-field">
+        <label>Certifications</label>
+        <input type="text" name="certification" placeholder="e.g. AWS, Azure" value="{{ user.certification or '' }}">
+      </div>
+
+      <button class="btn" type="submit">💾 Save Details</button>
+    </form>
+
+    <div class="small">
+      <a href="{{ url_for('home') }}">🏠 Go to Home</a> •
+      <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+  </div>
+
+  <script>
+    // Toggle Other field for Degree
+    document.getElementById('degreeSelect').addEventListener('change', function () {
+      const otherInput = document.getElementById('degreeOther');
+      if (this.value === 'Other') {
+        otherInput.classList.remove('hidden');
+      } else {
+        otherInput.classList.add('hidden');
+        otherInput.value = '';
+      }
+    });
+
+    // Toggle Other field for Specialization
+    document.getElementById('specSelect').addEventListener('change', function () {
+      const otherInput = document.getElementById('specOther');
+      if (this.value === 'Other') {
+        otherInput.classList.remove('hidden');
+      } else {
+        otherInput.classList.add('hidden');
+        otherInput.value = '';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Job Prediction</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body{background:#f7f8fb}
+    .card{max-width:900px;margin:40px auto;padding:24px;border-radius:12px}
+    .skill-chip{background:#eef; padding:6px 10px;border-radius:6px;margin-right:6px;display:inline-block}
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg" style="background:#1e3a8a;">
+    <div class="container-fluid">
+      <a class="navbar-brand text-white">Edu2Job</a>
+      <div class="d-flex">
+        <a href="{{ url_for('home') }}" class="btn btn-warning btn-sm me-2">Home</a>
+        <a href="{{ url_for('profile') }}" class="btn btn-secondary btn-sm me-2">Profile</a>
+        <a href="{{ url_for('predict') }}" class="btn btn-success btn-sm me-2">Predict</a>
+        <a href="{{ url_for('history') }}" class="btn btn-info btn-sm me-2">History</a>
+        <a href="{{ url_for('logout') }}" class="btn btn-danger btn-sm">Logout</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="card">
+    <h3>Job Prediction</h3>
+    <p class="text-muted">Enter education details and add skill percentages (they must sum around 100 — not required strictly).</p>
+
+    <form method="POST" action="{{ url_for('predict') }}" id="predictForm" novalidate>
+      <!-- Degree -->
+      <div class="mb-2">
+        <label>Degree</label>
+        <select name="degree" id="degree_sel" class="form-select" onchange="toggleDegreeOther()" required>
+          <option value="">-- Select --</option>
+          <option>B.Tech</option><option>M.Tech</option><option>MBA</option><option>Civil</option><option>Other</option>
+        </select>
+        <input type="text" name="degree_other" id="degree_other" class="form-control mt-2 d-none" placeholder="Enter degree">
+        <div class="invalid-feedback">Please select your degree.</div>
+      </div>
+
+      <!-- Specialization -->
+      <div class="mb-2">
+        <label>Specialization</label>
+        <select name="specialization" id="spec_sel" class="form-select" onchange="toggleSpecOther()" required>
+          <option value="">-- Select --</option>
+          <option>Computer Science</option>
+          <option>CSE (AI/ML)</option>
+          <option>CSE (Data Science)</option>
+          <option>Electronics</option>
+          <option>Civil</option>
+          <option>Other</option>
+        </select>
+        <input type="text" name="spec_other" id="spec_other" class="form-control mt-2 d-none" placeholder="Enter specialization">
+        <div class="invalid-feedback">Please select your specialization.</div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-3 mb-2">
+          <label>Graduation Year</label>
+          <input type="number" name="graduation_year" class="form-control" value="{{ user.graduation_year or '' }}" required>
+          <div class="invalid-feedback">Enter graduation year.</div>
+        </div>
+        <div class="col-md-3 mb-2">
+          <label>CGPA</label>
+          <input type="number" step="0.01" name="cgpa" class="form-control" value="{{ user.cgpa or '' }}" required>
+          <div class="invalid-feedback">Enter CGPA.</div>
+        </div>
+        <div class="col-md-3 mb-2">
+          <label>Backlogs</label>
+          <input type="number" name="backlogs" class="form-control" value="{{ user.backlogs or 0 }}" required>
+          <div class="invalid-feedback">Enter number of backlogs.</div>
+        </div>
+        <div class="col-md-3 mb-2">
+          <label>Experience (years)</label>
+          <input type="number" name="experience" class="form-control" value="{{ user.experience or 0 }}" required>
+          <div class="invalid-feedback">Enter your experience.</div>
+        </div>
+      </div>
+
+      <div class="mb-2">
+        <label>Certification</label>
+        <input name="certification" class="form-control" value="{{ user.certification or '' }}">
+      </div>
+
+      <!-- Dynamic skills -->
+      <div class="mb-3">
+        <label>Skills with percentages</label>
+        <div class="row g-2 mb-2">
+          <div class="col-md-7">
+            <input type="text" id="skill_name" placeholder="Skill (e.g. Python, SQL, Java)" class="form-control">
+          </div>
+          <div class="col-md-3">
+            <input type="number" id="skill_pct" placeholder="Percent" class="form-control" min="0" max="100">
+          </div>
+          <div class="col-md-2">
+            <button type="button" onclick="addSkill()" class="btn btn-secondary w-100">Add</button>
+          </div>
+        </div>
+        <div id="skills_list"></div>
+
+        <!-- hidden field to send skill JSON -->
+        <input type="hidden" name="skills_data" id="skills_data">
+        <small class="text-muted">Tip: add skills and approximate % which represent your strength for each skill.</small>
+      </div>
+
+      <button class="btn btn-primary" type="submit">Proceed</button>
+    </form>
+  </div>
+
+  <!-- Prediction result & charts (shown after POST) -->
+  {% if predicted_role %}
+  <div class="container mt-4">
+    <div class="alert alert-success">
+      <h4>🎯 Predicted Job Role: {{ predicted_role }}</h4>
+    </div>
+
+    <h5>Top Suggestions</h5>
+    <ul>
+      {% for role, prob in top_roles %}
+        <li>{{ role }} → {{ prob }}%</li>
+      {% endfor %}
+    </ul>
+
+    <h5>Charts</h5>
+    <div style="display:flex; gap:20px; flex-wrap:wrap;">
+      <!-- Bar chart: handle either a direct static path or a static filename -->
+      {% if bar_chart %}
+        <div>
+          <h6>Role Probabilities</h6>
+          {% if 'static' in bar_chart %}
+            <img src="/{{ bar_chart|replace('\\','/') }}" alt="Role Bar Chart" style="max-width:700px; height:auto;">
+          {% else %}
+            <img src="{{ url_for('static', filename=bar_chart) }}" alt="Role Bar Chart" style="max-width:700px; height:auto;">
+          {% endif %}
+        </div>
+      {% endif %}
+
+      <!-- Pie chart -->
+      {% if pie_chart %}
+        <div>
+          <h6>Skills Distribution</h6>
+          {% if 'static' in pie_chart %}
+            <img src="/{{ pie_chart|replace('\\','/') }}" alt="Skills Pie Chart" style="max-width:420px; height:auto;">
+          {% else %}
+            <img src="{{ url_for('static', filename=pie_chart) }}" alt="Skills Pie Chart" style="max-width:420px; height:auto;">
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+  {% endif %}
+
+<script>
+  function toggleDegreeOther(){
+    const sel = document.getElementById('degree_sel');
+    const other = document.getElementById('degree_other');
+    other.classList.toggle('d-none', sel.value !== 'Other');
+  }
+  function toggleSpecOther(){
+    const sel = document.getElementById('spec_sel');
+    const other = document.getElementById('spec_other');
+    other.classList.toggle('d-none', sel.value !== 'Other');
+  }
+
+  let skills = []; // {skill: name, pct: num}
+
+  function renderSkills(){
+    const list = document.getElementById('skills_list');
+    list.innerHTML = '';
+    skills.forEach((s, idx) => {
+      const div = document.createElement('div');
+      div.className = 'd-flex align-items-center mb-1';
+      div.innerHTML = `<span class="skill-chip">${s.skill} — ${s.pct}%</span>
+        <button type="button" class="btn btn-sm btn-outline-danger ms-2" onclick="removeSkill(${idx})">Remove</button>`;
+      list.appendChild(div);
+    });
+    document.getElementById('skills_data').value = JSON.stringify(skills);
+  }
+
+  function addSkill(){
+    const name = document.getElementById('skill_name').value.trim();
+    const pct = Number(document.getElementById('skill_pct').value);
+    if(!name || !pct || pct <= 0) { alert('Enter skill and percent (>0)'); return; }
+    skills.push({ skill: name, pct: pct });
+    document.getElementById('skill_name').value='';
+    document.getElementById('skill_pct').value='';
+    renderSkills();
+  }
+  function removeSkill(i){ skills.splice(i,1); renderSkills(); }
+
+  // Bootstrap validation
+  (() => {
+    'use strict'
+    const form = document.getElementById('predictForm')
+    form.addEventListener('submit', event => {
+      if (!form.checkValidity()) {
+        event.preventDefault()
+        event.stopPropagation()
+      }
+      form.classList.add('was-validated')
+    }, false)
+  })()
+</script>
+</body>
+</html>

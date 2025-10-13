@@ -1,0 +1,294 @@
+skills,role,cgpa,experience
+"python,ml,statistics,html",Data Scientist,8.5,2
+"java,spring,sql,python,java",Software Developer,8.0,1
+"excel,communication,reporting,c",Business Analyst,7.8,3
+"python,deep learning,tensorflow",Machine Learning Engineer,9.0,2
+"html,css,javascript,react.js",Web Developer,7.5,1
+"sql,oracle,backend,c,java",Database Administrator,8.2,4
+"uml,requirements,design,c",System Analyst,8.0,3
+"networking,linux,routers",Network Engineer,7.9,2
+"security,firewall,encryption",Cybersecurity Specialist,8.6,3
+"aws,azure,cloud",Cloud Engineer,8.8,2
+"c,embedded,microcontroller",Embedded Engineer,8.1,2
+"python,data visualization,analytics",Data Analyst,8.4,2
+"java,mysql,backend,javascript",Backend Developer,8.0,1
+"react,frontend,html,css",Frontend Developer,7.6,1
+"flask,api,python",API Developer,8.3,2
+"php,laravel,backend",PHP Developer,7.9,2
+"excel,management,finance",Product Manager,8.2,3
+"jira,testing,bug tracking",QA Tester,7.7,2
+"r,statistics,data science",Statistician,8.6,3
+"linux,shell scripting,system admin",System Administrator,8.1,4
+"python,ml,stats",Data Scientist,8.6,2
+"java,spring,sql",Software Developer,8.1,1
+"excel,communication,reporting",Business Analyst,7.9,3
+"python,deep learning,tensorflow",Machine Learning Engineer,9.1,2
+"html,css,javascript",Web Developer,7.6,1
+"sql,oracle,backup",Database Administrator,8.3,4
+"uml,requirements,design",System Analyst,8.1,3
+"networking,linux,routers",Network Engineer,8.0,2
+"security,firewall,encryption",Cybersecurity Specialist,8.7,3
+"aws,azure,cloud",Cloud Engineer,8.9,2
+"c,embedded,microcontroller",Embedded Engineer,8.2,2
+"python,data visualization,analytics",Data Analyst,8.5,2
+"java,mysql,backend",Backend Developer,8.1,1
+"react,frontend,html",Frontend Developer,7.7,1
+"flask,api,python",API Developer,8.4,2
+"php,laravel,backend",PHP Developer,8.0,2
+"excel,management,finance",Product Manager,8.3,3
+"jira,testing,bug tracking",QA Tester,7.8,2
+"r,statistics,data science",Statistician,8.7,3
+"linux,shell scripting,system admin",System Administrator,8.2,4
+"python,ml,stats",Data Scientist,8.7,2
+"java,spring,sql",Software Developer,8.2,1
+"excel,communication,reporting",Business Analyst,8.0,3
+"python,deep learning,tensorflow",Machine Learning Engineer,9.2,2
+"html,css,javascript",Web Developer,7.7,1
+"sql,oracle,backup",Database Administrator,8.4,4
+"uml,requirements,design",System Analyst,8.2,3
+"networking,linux,routers",Network Engineer,8.1,2
+"security,firewall,encryption",Cybersecurity Specialist,8.8,3
+"aws,azure,cloud",Cloud Engineer,9.0,2
+"c,embedded,microcontroller",Embedded Engineer,8.3,2
+"python,data visualization,analytics",Data Analyst,8.6,2
+"java,mysql,backend",Backend Developer,8.2,1
+"react,frontend,html",Frontend Developer,7.8,1
+"flask,api,python",API Developer,8.5,2
+"php,laravel,backend",PHP Developer,8.1,2
+"excel,management,finance",Product Manager,8.4,3
+"jira,testing,bug tracking",QA Tester,7.9,2
+"r,statistics,data science",Statistician,8.8,3
+"linux,shell scripting,system admin",System Administrator,8.3,4
+"python,ml,stats",Data Scientist,8.8,2
+"java,spring,sql",Software Developer,8.3,1
+"excel,communication,reporting",Business Analyst,8.1,3
+"python,deep learning,tensorflow",Machine Learning Engineer,9.3,2
+"html,css,javascript",Web Developer,7.8,1
+"sql,oracle,backup",Database Administrator,8.5,4
+"uml,requirements,design",System Analyst,8.3,3
+"networking,linux,routers",Network Engineer,8.2,2
+"security,firewall,encryption",Cybersecurity Specialist,8.9,3
+"aws,azure,cloud",Cloud Engineer,9.1,2
+"c,embedded,microcontroller",Embedded Engineer,8.4,2
+"python,data visualization,analytics",Data Analyst,8.7,2
+"java,mysql,backend",Backend Developer,8.3,1
+"react,frontend,html",Frontend Developer,7.9,1
+"flask,api,python",API Developer,8.6,2
+"php,laravel,backend",PHP Developer,8.2,2
+"excel,management,finance",Product Manager,8.5,3
+"jira,testing,bug tracking",QA Tester,8.0,2
+"r,statistics,data science",Statistician,8.9,3
+"linux,shell scripting,system admin",System Administrator,8.4,4
+"python,ml,stats",Data Scientist,8.9,2
+"java,spring,sql",Software Developer,8.4,1
+"excel,communication,reporting",Business Analyst,8.2,3
+"python,deep learning,tensorflow",Machine Learning Engineer,9.4,2
+"html,css,javascript",Web Developer,7.9,1
+"sql,oracle,backup",Database Administrator,8.6,4
+"uml,requirements,design",System Analyst,8.4,3
+"networking,linux,routers",Network Engineer,8.3,2
+"security,firewall,encryption",Cybersecurity Specialist,9.0,3
+"aws,azure,cloud",Cloud Engineer,9.2,2
+"c,embedded,microcontroller",Embedded Engineer,8.5,2
+"python,data visualization,analytics",Data Analyst,8.8,2
+"java,mysql,backend",Backend Developer,8.4,1
+"react,frontend,html",Frontend Developer,8.0,1
+"flask,api,python",API Developer,8.7,2
+"php,laravel,backend",PHP Developer,8.3,2
+"excel,management,finance",Product Manager,8.6,3
+"jira,testing,bug tracking",QA Tester,8.1,2
+"r,statistics,data science",Statistician,9.0,3
+"linux,shell scripting,system admin",System Administrator,8.5,4
+
+"python,ml,statistics,html,css",Data Scientist,8.9,2
+"java,spring,sql,python,rest api",Software Developer,8.5,2
+"excel,communication,reporting,c,sql",Business Analyst,8.1,3
+"python,deep learning,tensorflow,keras,numpy",Machine Learning Engineer,9.2,2
+"html,css,javascript,react.js,node.js",Web Developer,8.0,1
+"sql,oracle,backend,c,java,dbms",Database Administrator,8.6,3
+"uml,requirements,design,c,testing",System Analyst,8.3,3
+"networking,linux,routers,firewall,switches",Network Engineer,8.4,2
+"security,firewall,encryption,networking,linux",Cybersecurity Specialist,8.9,3
+"aws,azure,cloud,docker,kubernetes",Cloud Engineer,9.1,2
+"c,embedded,microcontroller,pcb,firmware",Embedded Engineer,8.4,2
+"python,data visualization,analytics,sql,excel",Data Analyst,8.7,2
+"java,mysql,backend,javascript,spring boot",Backend Developer,8.4,1
+"react,frontend,html,css,javascript",Frontend Developer,8.1,1
+"flask,api,python,rest,sql",API Developer,8.8,2
+"php,laravel,backend,sql,javascript",PHP Developer,8.2,2
+"excel,management,finance,planning,budgeting",Product Manager,8.6,3
+"jira,testing,bug tracking,automation,selenium",QA Tester,8.0,2
+"r,statistics,data science,python,ml",Statistician,9.0,3
+"linux,shell scripting,system admin,security,backup",System Administrator,8.5,4
+"python,ml,statistics,pandas,scikit-learn",Data Scientist,9.0,2
+"java,spring,sql,hibernate,oop",Software Developer,8.4,2
+"excel,communication,reporting,analytics,tableau",Business Analyst,8.2,3
+"python,deep learning,tensorflow,pytorch,ml",Machine Learning Engineer,9.3,2
+"html,css,javascript,react,next.js",Web Developer,8.1,1
+"sql,oracle,backup,optimization,tuning",Database Administrator,8.7,3
+"uml,requirements,design,documentation,testing",System Analyst,8.3,3
+"networking,linux,routers,firewall,switches",Network Engineer,8.5,2
+"security,firewall,encryption,vulnerability,linux",Cybersecurity Specialist,9.0,3
+"aws,azure,cloud,docker,kubernetes",Cloud Engineer,9.2,2
+"c,embedded,microcontroller,firmware,testing",Embedded Engineer,8.5,2
+"python,data visualization,analytics,excel,sql",Data Analyst,8.8,2
+"java,mysql,backend,javascript,spring boot",Backend Developer,8.5,1
+"react,frontend,html,css,typescript",Frontend Developer,8.0,1
+"flask,api,python,rest,django",API Developer,8.9,2
+"php,laravel,backend,html,css",PHP Developer,8.3,2
+"excel,management,finance,leadership,planning",Product Manager,8.7,3
+"jira,testing,bug tracking,automation,selenium",QA Tester,8.1,2
+"r,statistics,data science,python,excel",Statistician,9.1,3
+"linux,shell scripting,system admin,networking,backup",System Administrator,8.6,4
+"python,ml,ai,deep learning,statistics",Data Scientist,9.2,2
+"java,spring,sql,oop,design patterns",Software Developer,8.6,2
+"excel,communication,reporting,power bi,analytics",Business Analyst,8.3,3
+"python,deep learning,tensorflow,pytorch,keras",Machine Learning Engineer,9.4,2
+"html,css,javascript,vue.js,node.js",Web Developer,8.2,1
+"sql,oracle,backup,dbms,normalization",Database Administrator,8.8,3
+"uml,requirements,design,agile,sdlc",System Analyst,8.4,3
+"networking,linux,routers,firewall,switches",Network Engineer,8.6,2
+"security,firewall,encryption,forensics,linux",Cybersecurity Specialist,9.1,3
+"aws,azure,cloud,devops,kubernetes",Cloud Engineer,9.3,2
+"c,embedded,microcontroller,hardware,firmware",Embedded Engineer,8.6,2
+"python,data visualization,analytics,sql,pandas",Data Analyst,8.9,2
+"java,mysql,backend,javascript,api",Backend Developer,8.6,1
+"react,frontend,html,css,ui design",Frontend Developer,8.2,1
+"flask,api,python,django,sql",API Developer,9.0,2
+"php,laravel,backend,html,javascript",PHP Developer,8.4,2
+"excel,management,finance,planning,decision making",Product Manager,8.8,3
+"jira,testing,bug tracking,manual,automation",QA Tester,8.2,2
+"r,statistics,data science,python,sql",Statistician,9.2,3
+"linux,shell scripting,system admin,backup,security",System Administrator,8.7,4
+
+"python,ml,statistics,html,css",Data Scientist,8.9,2
+"python,ai,deep learning,pandas,numpy",Data Scientist,9.1,3
+"python,ml,data analysis,excel,sql",Data Scientist,8.7,2
+"python,ml,ai,statistics,matplotlib",Data Scientist,9.0,3
+"python,data mining,pandas,seaborn,statistics",Data Scientist,8.8,2
+"python,ml,deep learning,tensorflow,keras",Data Scientist,9.2,2
+"python,analytics,data science,sql,visualization",Data Scientist,8.9,3
+"python,ml,statistics,scikit-learn,numpy",Data Scientist,9.3,2
+"python,ai,ml,data cleaning,pandas",Data Scientist,8.8,2
+"python,ml,data visualization,matplotlib,seaborn",Data Scientist,9.1,3
+
+"java,spring,sql,python,rest api",Software Developer,8.5,2
+"java,spring boot,mysql,hibernate,oop",Software Developer,8.6,2
+"java,backend,api development,sql",Software Developer,8.3,2
+"java,spring,sql,html,css",Software Developer,8.4,1
+"java,spring,oop,git,debugging",Software Developer,8.7,2
+"java,sql,api,testing,backend",Software Developer,8.5,2
+"java,mysql,servlets,jsp,backend",Software Developer,8.6,2
+"java,spring boot,rest api,oop",Software Developer,8.7,3
+"java,debugging,sql,api",Software Developer,8.5,1
+"java,spring,microservices,hibernate",Software Developer,8.8,3
+
+"excel,communication,reporting,c,sql",Business Analyst,8.1,3
+"excel,reporting,tableau,communication",Business Analyst,8.3,3
+"excel,analytics,power bi,sql",Business Analyst,8.4,2
+"excel,data analysis,communication,management",Business Analyst,8.2,2
+"excel,tableau,sql,reporting",Business Analyst,8.3,3
+"excel,finance,communication,analytics",Business Analyst,8.2,3
+"excel,data visualization,power bi,statistics",Business Analyst,8.4,3
+"excel,analytics,reporting,ms office",Business Analyst,8.1,3
+"excel,communication,problem solving,analytics",Business Analyst,8.2,2
+"excel,sql,visualization,data analysis",Business Analyst,8.4,3
+
+"python,deep learning,tensorflow,keras,numpy",Machine Learning Engineer,9.2,2
+"python,ml,ai,pytorch,tensorflow",Machine Learning Engineer,9.3,2
+"python,deep learning,cnn,rnn,keras",Machine Learning Engineer,9.1,2
+"python,tensorflow,pytorch,ml,ai",Machine Learning Engineer,9.2,2
+"python,deep learning,tensorflow,mlops",Machine Learning Engineer,9.3,3
+"python,ml,tensorflow,keras,data processing",Machine Learning Engineer,9.1,2
+"python,ai,ml,deep learning,feature selection",Machine Learning Engineer,9.2,2
+"python,deep learning,tensorflow,optimization",Machine Learning Engineer,9.4,2
+"python,ml,ai,pandas,numpy",Machine Learning Engineer,9.2,2
+"python,deep learning,keras,ml,ai",Machine Learning Engineer,9.3,2
+
+"html,css,javascript,react.js,node.js",Web Developer,8.0,1
+"html,css,javascript,bootstrap,php",Web Developer,7.9,1
+"html,css,javascript,react,typescript",Web Developer,8.1,1
+"html,css,javascript,angular,node.js",Web Developer,8.2,2
+"html,css,javascript,jquery,bootstrap",Web Developer,7.8,1
+"html,css,javascript,react,next.js",Web Developer,8.3,1
+"html,css,javascript,node.js,express",Web Developer,8.2,2
+"html,css,javascript,frontend,api",Web Developer,8.0,1
+"html,css,javascript,react,mysql",Web Developer,8.3,1
+"html,css,javascript,vue.js,node.js",Web Developer,8.1,2
+
+"sql,oracle,backend,c,java,dbms",Database Administrator,8.6,3
+"sql,oracle,backup,tuning,normalization",Database Administrator,8.7,3
+"sql,postgresql,performance,backup",Database Administrator,8.8,4
+"sql,mysql,query optimization,admin",Database Administrator,8.7,3
+"sql,oracle,backup,recovery,security",Database Administrator,8.8,4
+"sql,dbms,normalization,querying",Database Administrator,8.6,3
+"sql,performance tuning,backup,db admin",Database Administrator,8.9,4
+"sql,oracle,security,indexing",Database Administrator,8.7,3
+"sql,mysql,db design,normalization",Database Administrator,8.6,3
+"sql,oracle,query optimization,backup",Database Administrator,8.8,4
+
+"uml,requirements,design,c,testing",System Analyst,8.3,3
+"uml,requirements,design,documentation,testing",System Analyst,8.4,3
+"uml,system design,analysis,testing",System Analyst,8.3,3
+"uml,requirements,agile,sdlc",System Analyst,8.4,3
+"uml,system architecture,documentation",System Analyst,8.3,3
+"uml,testing,design,analysis",System Analyst,8.4,3
+"uml,requirements,gap analysis,design",System Analyst,8.5,3
+"uml,design,system flow,documentation",System Analyst,8.4,3
+"uml,requirements,testing,design",System Analyst,8.3,3
+"uml,requirements,design,architecture",System Analyst,8.4,3
+
+"networking,linux,routers,firewall,switches",Network Engineer,8.4,2
+"networking,linux,configuration,routers",Network Engineer,8.5,2
+"networking,lan,wan,firewall",Network Engineer,8.6,2
+"networking,routers,switches,ip,security",Network Engineer,8.5,2
+"networking,linux,firewall,dns",Network Engineer,8.6,2
+"networking,tcp/ip,routers,switches",Network Engineer,8.5,2
+"networking,linux,firewall,vpn",Network Engineer,8.7,2
+"networking,security,routers,protocols",Network Engineer,8.6,2
+"networking,linux,switches,routing",Network Engineer,8.5,2
+"networking,routers,firewall,linux",Network Engineer,8.7,2
+
+"security,firewall,encryption,networking,linux",Cybersecurity Specialist,8.9,3
+"security,firewall,encryption,penetration,linux",Cybersecurity Specialist,9.0,3
+"security,firewall,threat analysis,vpn",Cybersecurity Specialist,8.8,3
+"security,firewall,encryption,forensics",Cybersecurity Specialist,9.0,3
+"security,firewall,linux,networking",Cybersecurity Specialist,8.9,3
+"security,encryption,risk analysis,firewall",Cybersecurity Specialist,9.1,3
+"security,firewall,encryption,audit",Cybersecurity Specialist,8.9,3
+"security,firewall,forensics,linux",Cybersecurity Specialist,9.0,3
+"security,firewall,encryption,ids,ips",Cybersecurity Specialist,9.1,3
+"security,firewall,encryption,cyber law",Cybersecurity Specialist,8.8,3
+
+"aws,azure,cloud,docker,kubernetes",Cloud Engineer,9.1,2
+"aws,azure,devops,terraform,kubernetes",Cloud Engineer,9.2,2
+"aws,cloud,devops,docker,containers",Cloud Engineer,9.3,2
+"aws,azure,gcp,kubernetes",Cloud Engineer,9.2,2
+"aws,cloud,automation,terraform",Cloud Engineer,9.1,2
+"aws,azure,cloud,devops,pipelines",Cloud Engineer,9.2,2
+"aws,cloud,kubernetes,docker",Cloud Engineer,9.3,2
+"aws,azure,cloud,scripting",Cloud Engineer,9.1,2
+"aws,cloud,ci/cd,docker",Cloud Engineer,9.2,2
+"aws,azure,cloud,kubernetes,devops",Cloud Engineer,9.3,2
+
+"c,embedded,microcontroller,pcb,firmware",Embedded Engineer,8.4,2
+"c,embedded,hardware,firmware",Embedded Engineer,8.5,2
+"embedded,microcontroller,c,testing",Embedded Engineer,8.4,2
+"c,embedded,microcontroller,sensors",Embedded Engineer,8.5,2
+"c,embedded,firmware,debugging",Embedded Engineer,8.6,2
+"c,embedded,microcontroller,communication",Embedded Engineer,8.5,2
+"embedded,pcb,c,firmware",Embedded Engineer,8.6,2
+"c,embedded,hardware,sensors",Embedded Engineer,8.4,2
+"c,embedded,firmware,testing",Embedded Engineer,8.5,2
+"c,embedded,microcontroller,pcb",Embedded Engineer,8.6,2
+
+"python,data visualization,analytics,sql,excel",Data Analyst,8.7,2
+"python,excel,sql,data visualization",Data Analyst,8.8,2
+"python,analytics,pandas,seaborn",Data Analyst,8.7,2
+"python,data analysis,excel,sql",Data Analyst,8.8,2
+"python,data visualization,tableau,sql",Data Analyst,8.9,2
+"python,analytics,power bi,excel",Data Analyst,8.8,2
+"python,sql,data analysis,excel",Data Analyst,8.7,2
+"python,analytics,excel,statistics",Data Analyst,8.9,2
+"python,data visualization,excel,sql",Data Analyst,8.8,2
+"python,data analysis,pandas,sql",Data Analyst,8.9,2

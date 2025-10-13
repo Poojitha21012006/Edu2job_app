@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Prediction History</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body class="p-4">
+
+  <!-- ✅ Navbar added -->
+  <nav class="navbar navbar-expand-lg mb-4" style="background: #1e3a8a;">
+    <div class="container-fluid">
+      <a class="navbar-brand text-white">Edu2Job</a>
+      <div class="d-flex">
+        <a href="{{ url_for('home') }}" class="btn btn-warning btn-sm me-2">Home</a>
+        <a href="{{ url_for('profile') }}" class="btn btn-info btn-sm me-2">Profile</a>
+        <a href="{{ url_for('predict') }}" class="btn btn-success btn-sm me-2">Predict</a>
+        <a href="{{ url_for('history') }}" class="btn btn-primary btn-sm me-2">History</a>
+        <a href="{{ url_for('logout') }}" class="btn btn-danger btn-sm">Logout</a>
+      </div>
+    </div>
+  </nav>
+
+  <h2 class="mb-4 mt-4">📊 Your Prediction History</h2>
+  
+  {% if history %}
+    <table class="table table-bordered table-striped">
+      <thead class="table-dark">
+        <tr>
+          <th>Degree</th>
+          <th>Specialization</th>
+          <th>Graduation Year</th>
+          <th>CGPA</th>
+          <th>Backlogs</th>
+          <th>Experience</th>
+          <th>Certification</th>
+          <th>Skills</th>
+          <th>Predicted Role</th>
+          <th>Date</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for record in history %}
+        <tr id="row-{{ record.id }}">
+          <td>{{ record.degree }}</td>
+          <td>{{ record.specialization }}</td>
+          <td>{{ record.graduation_year }}</td>
+          <td>{{ record.cgpa }}</td>
+          <td>{{ record.backlogs }}</td>
+          <td>{{ record.experience }}</td>
+          <td>{{ record.certification }}</td>
+          <td>
+            {% if record.skills %}
+              {% for skill, pct in record.skills.items() %}
+                <span class="badge bg-secondary">{{ skill }}: {{ pct }}%</span>
+              {% endfor %}
+            {% else %}
+              <span class="text-muted">No skills</span>
+            {% endif %}
+          </td>
+          <td><strong>{{ record.predicted_role }}</strong></td>
+          <td>{{ record.created_at }}</td>
+          <td>
+            <!-- ✅ Delete button -->
+            <button class="btn btn-sm btn-danger" onclick="deleteHistory('{{ record.id }}')">Delete</button>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>No prediction history found.</p>
+  {% endif %}
+
+  <!-- ✅ Charts -->
+  <div class="mt-4">
+    {% if pie_url %}
+      <div class="mb-4">
+        <h5>Aggregate Skills Distribution</h5>
+        <img src="data:image/png;base64,{{ pie_url }}" alt="Skills pie">
+      </div>
+    {% endif %}
+    {% if bar_url %}
+      <div class="mb-4">
+        <h5>Average Role Probabilities</h5>
+        <img src="data:image/png;base64,{{ bar_url }}" alt="Roles bar">
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- ✅ Delete function -->
+  <script>
+  function deleteHistory(id) {
+      if (!confirm("Delete this prediction from history?")) return;
+      $.ajax({
+          url: "/delete_history/" + id,
+          type: "POST",
+          success: function(res) {
+              if (res.success) {
+                  $("#row-" + id).remove();
+                  alert("Deleted.");
+              } else {
+                  alert("Delete failed: " + (res.message||"unknown"));
+              }
+          },
+          error: function() {
+              alert("Error contacting server.");
+          }
+      });
+  }
+  </script>
+</body>
+</html>

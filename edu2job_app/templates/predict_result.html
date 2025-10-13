@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Job Prediction Results</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { background: #f8f9fa; font-family: Arial, sans-serif; }
+    .container { max-width: 1100px; margin: 40px auto; }
+    h2 { text-align: center; margin-bottom: 30px; }
+    .charts { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 20px; }
+    .chart-card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      flex: 1;
+      min-width: 300px;
+      text-align: center;
+    }
+    canvas { max-width: 100%; }
+    .btn-back {
+      display: block;
+      margin: 30px auto;
+      padding: 10px 20px;
+      background: #6c63ff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 16px;
+    }
+    .btn-back:hover { background: #5548d6; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>📊 Job Prediction Results</h2>
+
+    <div class="charts">
+      <div class="chart-card">
+        <h4>Predictions by Role</h4>
+        <canvas id="roleChart"></canvas>
+      </div>
+      <div class="chart-card">
+        <h4>Skills Distribution</h4>
+        <canvas id="skillsChart"></canvas>
+      </div>
+      <div class="chart-card">
+        <h4>Predictions by Industry</h4>
+        <canvas id="industryChart"></canvas>
+      </div>
+    </div>
+
+    <a href="{{ url_for('home') }}" class="btn-back">⬅ Back to Home</a>
+  </div>
+
+  <!-- ✅ Store Jinja data safely -->
+  <script id="data" type="application/json">
+    {
+      "roles": {{ roles|tojson }},
+      "role_counts": {{ role_counts|tojson }},
+      "skills": {{ skills|tojson }},
+      "skill_percents": {{ skill_percents|tojson }},
+      "industries": {{ industries|tojson }},
+      "industry_counts": {{ industry_counts|tojson }}
+    }
+  </script>
+
+  <script>
+    // ✅ Parse JSON data
+    const data = JSON.parse(document.getElementById("data").textContent);
+
+    // --- Roles Bar Chart ---
+    if (data.roles.length > 0) {
+      new Chart(document.getElementById("roleChart"), {
+        type: "bar",
+        data: {
+          labels: data.roles,
+          datasets: [{
+            label: "Predictions",
+            data: data.role_counts,
+            backgroundColor: "#6c63ff"
+          }]
+        },
+        options: { responsive: true, plugins: { legend: { display: false } } }
+      });
+    }
+
+    // --- Skills Pie Chart ---
+    if (data.skills.length > 0) {
+      new Chart(document.getElementById("skillsChart"), {
+        type: "pie",
+        data: {
+          labels: data.skills,
+          datasets: [{
+            data: data.skill_percents,
+            backgroundColor: [
+              "#ff6384", "#36a2eb", "#ffcd56", "#4bc0c0",
+              "#9966ff", "#ff9f40", "#c9cbcf"
+            ]
+          }]
+        }
+      });
+    }
+
+    // --- Industry Pie Chart ---
+    if (data.industries.length > 0) {
+      new Chart(document.getElementById("industryChart"), {
+        type: "pie",
+        data: {
+          labels: data.industries,
+          datasets: [{
+            data: data.industry_counts,
+            backgroundColor: [
+              "#ff6384", "#36a2eb", "#ffcd56", "#4bc0c0",
+              "#9966ff", "#ff9f40", "#c9cbcf"
+            ]
+          }]
+        }
+      });
+    }
+  </script>
+</body>
+</html>
+
+{% if skills_chart %}
+    <h3>Skills Distribution</h3>
+    <img src="{{ url_for('static', filename='skills_pie.png') }}" alt="Skills Pie Chart">
+{% endif %}
+
+
